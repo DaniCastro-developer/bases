@@ -1,0 +1,40 @@
+<section class="row">
+    <div class="col-12 col-sm-6">
+        <h3>
+            Agregar personaje:
+        </h3>
+        <input type="text" placeholder="Nombre" class="form-control" [value]="name()" (change)="name.set(txtName.value)"
+            (input)="name.set(txtName.value)" #txtName />
+
+        <input type="number" placeholder="Poder del personaje" class="form-control mt-2" [value]="power()"
+            (change)="power.set(+numberPower.value)" (input)="power.set(+numberPower.value)" #numberPower />
+        <button class="btn btn-primary mt-3" (click)="addCharacter()">
+            agregar personaje
+        </button>
+    </div>
+    <div class="col-12 col-sm-6">
+        <h3>
+            Lista de personajes:
+        </h3>
+        <ul class="list-group">
+            @for (character of characters(); track character.id; let index = $index) {
+            <li class="list-group-item d-flex justify-content-between">
+                @if(character.power > 500) {
+                <span> {{index + 1}}. {{ character.name }}
+                    <strong [class.text-danger]="character.power >= 9000" [class.text-primary]="character.power < 9000">
+                        ({{ character.power }})
+                    </strong>
+                </span>
+                } @else {
+                <span> {{index + 1}}.
+                    <strong> Aquí no hay personajes con poder alto</strong>
+                </span>
+                }
+                <button class="btn btn-danger btn-sm" (click)="deleteCharacter(character.id)">
+                    Borrar
+                </button>
+            </li>
+            }
+        </ul>
+    </div>
+</section>
