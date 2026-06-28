@@ -1,5 +1,9 @@
 <h1 class="m-4">DragonBall Super Page</h1>
 
 <hr />
+<section class="row">
+    <dragonball-character-add  class="col-12 col-sm-6" (newCharacter)="dragonballService.addCharacter($event)"/>
+    <dragonball-character-list class="col-12 col-sm-6" listName="Lista de personajes de DragonBall Super" 
+    (lessCharacter)="dragonballService.deleteCharacter($event)" [characters]="dragonballService.characters()" />
 
-<dragonball-character-list [characters]="characters()" />
+</section>

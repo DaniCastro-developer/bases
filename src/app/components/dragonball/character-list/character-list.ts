@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 
 @Component({
   selector: 'dragonball-character-list',
@@ -7,19 +7,14 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
-
 export class CharacterList {
-  name = signal('');
-  power = signal(0);
 
-  addCharacter() {
-    throw new Error('Method not implemented.');
+  lessCharacter = output<number>();
+
+  deleteCharacter(id: number) {
+    this.lessCharacter.emit(id);
   }
 
-  deleteCharacter(arg0: any) {
-    throw new Error('Method not implemented.');
-  }
-
-  characters = input.required<Character[]>()
-
+  characters = input.required<Character[]>();
+  listName = input.required<string>();
 }
